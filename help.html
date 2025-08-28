@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockLite • Help</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/typography"></script>
+  <script>tailwind.config={plugins:[tailwindTypography]}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 min-h-full">
+<header id="app-header" class="border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 backdrop-blur"></header>
+<main id="app-main" class="max-w-3xl mx-auto p-4 space-y-6">
+  <h2 class="text-2xl font-semibold" data-page-title="helpTitle">Help</h2>
+  <article class="prose prose-slate dark:prose-invert">
+    <h3>What is StockLite?</h3>
+    <p>StockLite is a lightweight inventory tracker for shops, salons, and small manufacturers. It shows what you have now, flags what’s running low, and keeps a history of stock movements.</p>
+
+    <h3>Quick Start</h3>
+    <ol>
+      <li>Go to <strong>Products</strong> and add your items with SKU, cost, price, and min stock.</li>
+      <li>Use <strong>Stock</strong> to add IN (purchases) and OUT (sales/usage).</li>
+      <li>See low-stock alerts and KPIs in <strong>Dashboard</strong>. Use <strong>Reports</strong> for movement and profit snapshot.</li>
+      <li>Set dark mode and backups in <strong>Preferences</strong>. Export/Import JSON anytime.</li>
+    </ol>
+
+    <h3>FAQs</h3>
+    <p><strong>How is quantity calculated?</strong> We sum all IN moves and subtract all OUT moves per SKU.</p>
+    <p><strong>What is “Dead Stock”?</strong> Products with no OUT movement in the last 30 days.</p>
+    <p><strong>Does it work offline?</strong> Yes. Data lives in your browser (localStorage).</p>
+    <p><strong>How do I back up?</strong> Preferences → Export now. You can also enable auto-download on change.</p>
+
+    <h3>Tips</h3>
+    <ul>
+      <li>Use a barcode text as SKU so scanner guns can “type” into the SKU field.</li>
+      <li>Set realistic <em>Min Stock</em> to get useful low-stock alerts.</li>
+    </ul>
+
+    <h3>Support</h3>
+    <p>Contact <span data-bind="email"></span> or call <span data-bind="phone"></span>.</p>
+  </article>
+  <div class="mt-6 rounded-xl overflow-hidden">
+    <img src="https://picsum.photos/900/300" alt="help-banner" class="w-full h-48 object-cover">
+  </div>
+</main>
+<footer id="app-footer" class="border-t border-slate-200 dark:border-slate-800"></footer>
+<script src="js/app.js"></script>
+<script src="js/help.js"></script>
+</body>
+</html>

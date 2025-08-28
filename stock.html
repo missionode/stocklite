@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockLite • Stock</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/typography"></script>
+  <script>tailwind.config={plugins:[tailwindTypography]}</script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 min-h-full">
+<header id="app-header" class="border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 backdrop-blur"></header>
+<main id="app-main" class="max-w-5xl mx-auto p-4 space-y-6">
+  <h2 class="text-2xl font-semibold" data-page-title="stockTitle">Stock In/Out</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="card p-4">
+      <h3 class="font-semibold mb-2">Stock IN</h3>
+      <form id="form-in" class="space-y-3">
+        <select id="sku-in" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700"></select>
+        <input id="qty-in" type="number" min="1" placeholder="Quantity" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+        <input id="note-in" placeholder="Note (optional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+        <button class="btn w-full">Add</button>
+      </form>
+    </div>
+    <div class="card p-4">
+      <h3 class="font-semibold mb-2">Stock OUT</h3>
+      <form id="form-out" class="space-y-3">
+        <select id="sku-out" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700"></select>
+        <input id="qty-out" type="number" min="1" placeholder="Quantity" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+        <input id="note-out" placeholder="Note (optional)" class="w-full px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-700">
+        <button class="btn w-full">Reduce</button>
+      </form>
+    </div>
+  </div>
+  <div class="card p-4">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="font-semibold">Live Quantity</h3>
+      <div class="badge">Selected SKU qty: <span id="live-qty">-</span></div>
+    </div>
+    <p class="text-sm text-slate-500">Choose a SKU in either form to see its live quantity here.</p>
+  </div>
+  <div id="toast" class="fixed bottom-4 right-4 bg-emerald-600 text-white px-4 py-2 rounded-lg shadow hidden">Saved</div>
+</main>
+<footer id="app-footer" class="border-t border-slate-200 dark:border-slate-800"></footer>
+<script src="js/app.js"></script>
+<script src="js/stock.js"></script>
+</body>
+</html>

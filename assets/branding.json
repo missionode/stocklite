@@ -1,0 +1,21 @@
+{
+  "brandName": "StockLite",
+  "tagline": "Know what you have, sell what you should.",
+  "phone": "+91 98765 43210",
+  "email": "support@stocklite.app",
+  "address": "Trivandrum, Kerala, India",
+  "primary": "#10b981",
+  "secondary": "#0ea5e9",
+  "accent": "#f59e0b",
+  "logoWithName": "assets/logoipsum-395.svg",
+  "logoMark": "assets/logoipsum-396.svg",
+  "pages": {
+    "dashboardTitle": "Dashboard",
+    "productsTitle": "Products",
+    "stockTitle": "Stock In/Out",
+    "reportsTitle": "Reports",
+    "preferencesTitle": "Preferences",
+    "helpTitle": "Help",
+    "aboutTitle": "About"
+  }
+}
