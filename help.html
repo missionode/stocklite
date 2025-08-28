@@ -10,38 +10,120 @@
 </head>
 <body class="bg-slate-50 dark:bg-slate-950 min-h-full">
 <header id="app-header" class="border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60 backdrop-blur"></header>
-<main id="app-main" class="max-w-3xl mx-auto p-4 space-y-6">
-  <h2 class="text-2xl font-semibold" data-page-title="helpTitle">Help</h2>
-  <article class="prose prose-slate dark:prose-invert">
-    <h3>What is StockLite?</h3>
-    <p>StockLite is a lightweight inventory tracker for shops, salons, and small manufacturers. It shows what you have now, flags what’s running low, and keeps a history of stock movements.</p>
+<main id="app-main" class="max-w-6xl mx-auto p-4 space-y-8">
+  <section class="relative overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800">
+    <img src="https://picsum.photos/1200/360" alt="help-hero" class="w-full h-56 object-cover opacity-90 dark:opacity-70">
+    <div class="absolute inset-0 bg-gradient-to-tr from-white/90 via-white/60 to-transparent dark:from-slate-950/90 dark:via-slate-950/60"></div>
+    <div class="absolute inset-0 p-6 md:p-10 flex items-end">
+      <div class="space-y-2">
+        <h2 class="text-3xl font-semibold" data-page-title="helpTitle">Help</h2>
+        <p class="text-slate-600 dark:text-slate-400">Everything you need to get from zero to fully stocked, without fuss.</p>
+        <div class="flex flex-wrap gap-2 pt-2">
+          <a href="#quickstart" class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 text-sm">Quick Start</a>
+          <a href="#faqs" class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 text-sm">FAQs</a>
+          <a href="#tips" class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 text-sm">Tips</a>
+          <a href="#support" class="px-3 py-1 rounded-full border border-slate-200 dark:border-slate-800 text-sm">Support</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <h3>Quick Start</h3>
-    <ol>
-      <li>Go to <strong>Products</strong> and add your items with SKU, cost, price, and min stock.</li>
-      <li>Use <strong>Stock</strong> to add IN (purchases) and OUT (sales/usage).</li>
-      <li>See low-stock alerts and KPIs in <strong>Dashboard</strong>. Use <strong>Reports</strong> for movement and profit snapshot.</li>
-      <li>Set dark mode and backups in <strong>Preferences</strong>. Export/Import JSON anytime.</li>
-    </ol>
+  <section id="quickstart" class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <div class="card p-5 space-y-2">
+      <div class="text-xs uppercase tracking-wide text-slate-500">Step 1</div>
+      <h3 class="text-lg font-semibold">Add Products</h3>
+      <p class="text-slate-600 dark:text-slate-400">Open Products and add items with SKU, cost, price, and min stock. Use barcode text as SKU if you have a scanner.</p>
+      <a href="products.html" class="btn w-full">Go to Products</a>
+    </div>
+    <div class="card p-5 space-y-2">
+      <div class="text-xs uppercase tracking-wide text-slate-500">Step 2</div>
+      <h3 class="text-lg font-semibold">Record Stock</h3>
+      <p class="text-slate-600 dark:text-slate-400">Use Stock to add IN for purchases and OUT for sales or usage. Quantities update in real-time.</p>
+      <a href="stock.html" class="btn w-full">Go to Stock</a>
+    </div>
+    <div class="card p-5 space-y-2">
+      <div class="text-xs uppercase tracking-wide text-slate-500">Step 3</div>
+      <h3 class="text-lg font-semibold">Review & Backup</h3>
+      <p class="text-slate-600 dark:text-slate-400">Check low-stock and movement in Reports. Export a JSON backup in Preferences.</p>
+      <div class="flex gap-2">
+        <a href="reports.html" class="btn w-full">Reports</a>
+        <a href="preferences.html" class="btn w-full">Preferences</a>
+      </div>
+    </div>
+  </section>
 
-    <h3>FAQs</h3>
-    <p><strong>How is quantity calculated?</strong> We sum all IN moves and subtract all OUT moves per SKU.</p>
-    <p><strong>What is “Dead Stock”?</strong> Products with no OUT movement in the last 30 days.</p>
-    <p><strong>Does it work offline?</strong> Yes. Data lives in your browser (localStorage).</p>
-    <p><strong>How do I back up?</strong> Preferences → Export now. You can also enable auto-download on change.</p>
+  <section id="faqs" class="space-y-4">
+    <h3 class="text-xl font-semibold">Frequently Asked Questions</h3>
+    <div class="divide-y divide-slate-200 dark:divide-slate-800 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <button data-acc class="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between">
+        <span class="font-medium">How is quantity calculated?</span>
+        <span class="i">+</span>
+      </button>
+      <div class="hidden p-4 text-slate-600 dark:text-slate-400">We sum all IN moves and subtract all OUT moves per SKU. This is always live.</div>
 
-    <h3>Tips</h3>
-    <ul>
-      <li>Use a barcode text as SKU so scanner guns can “type” into the SKU field.</li>
-      <li>Set realistic <em>Min Stock</em> to get useful low-stock alerts.</li>
-    </ul>
+      <button data-acc class="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between">
+        <span class="font-medium">What is Dead Stock?</span>
+        <span class="i">+</span>
+      </button>
+      <div class="hidden p-4 text-slate-600 dark:text-slate-400">Any product with no OUT movement in the last 30 days. See it in Reports.</div>
 
-    <h3>Support</h3>
-    <p>Contact <span data-bind="email"></span> or call <span data-bind="phone"></span>.</p>
-  </article>
-  <div class="mt-6 rounded-xl overflow-hidden">
-    <img src="https://picsum.photos/900/300" alt="help-banner" class="w-full h-48 object-cover">
-  </div>
+      <button data-acc class="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between">
+        <span class="font-medium">Does it work offline?</span>
+        <span class="i">+</span>
+      </button>
+      <div class="hidden p-4 text-slate-600 dark:text-slate-400">Yes. Data is stored in your browser using localStorage. Export backups regularly.</div>
+
+      <button data-acc class="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between">
+        <span class="font-medium">How do I back up and restore?</span>
+        <span class="i">+</span>
+      </button>
+      <div class="hidden p-4 text-slate-600 dark:text-slate-400">Go to Preferences to Export a JSON file. Import the same file to restore.</div>
+
+      <button data-acc class="w-full text-left p-4 hover:bg-slate-50 dark:hover:bg-slate-900 flex items-center justify-between">
+        <span class="font-medium">Can I enable low-stock alerts?</span>
+        <span class="i">+</span>
+      </button>
+      <div class="hidden p-4 text-slate-600 dark:text-slate-400">Toggle WhatsApp/SMS preferences in Preferences. Connectivity can be added later.</div>
+    </div>
+  </section>
+
+  <section id="tips" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="card p-5">
+      <h4 class="font-semibold mb-2">Pro Tips</h4>
+      <ul class="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400">
+        <li>Use scanner-friendly SKUs so a barcode gun can type into SKU fields.</li>
+        <li>Set Min Stock thoughtfully to get meaningful alerts.</li>
+        <li>Record OUT on usage to keep quantities accurate for services like salons.</li>
+      </ul>
+    </div>
+    <div class="card p-5">
+      <h4 class="font-semibold mb-2">Shortcuts</h4>
+      <ul class="space-y-1 text-slate-600 dark:text-slate-400">
+        <li><span class="badge">Products</span> Press Add product to seed items fast.</li>
+        <li><span class="badge">Stock</span> Keep a tab open for quick IN/OUT after delivery or sale.</li>
+        <li><span class="badge">Reports</span> Export JSON weekly and store safely.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="support" class="card p-6 space-y-2">
+    <h3 class="text-lg font-semibold">Support</h3>
+    <p class="text-slate-600 dark:text-slate-400">Reach out anytime. We usually respond within one business day.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Email</div>
+        <div class="font-semibold"><span data-bind="email"></span></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Phone</div>
+        <div class="font-semibold"><span data-bind="phone"></span></div>
+      </div>
+      <div class="p-3 rounded-xl border border-slate-200 dark:border-slate-800">
+        <div class="text-xs uppercase tracking-wide text-slate-500">Address</div>
+        <div class="font-semibold"><span data-bind="address"></span></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer id="app-footer" class="border-t border-slate-200 dark:border-slate-800"></footer>
 <script src="js/app.js"></script>
